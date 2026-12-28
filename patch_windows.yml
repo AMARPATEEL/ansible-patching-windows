@@ -15,7 +15,7 @@
         ansible_connection: winrm
         ansible_winrm_transport: basic
         ansible_winrm_server_cert_validation: ignore
-        ansible_port: 5986
+        ansible_port: 5985
       loop: "{{ (windows_ips | default('')).split(',') | map('trim') | select | list }}"
 
 - name: Patch Windows servers
