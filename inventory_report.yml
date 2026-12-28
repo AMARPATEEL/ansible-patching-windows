@@ -19,7 +19,8 @@
         ansible_connection: winrm
         ansible_winrm_transport: basic
         ansible_winrm_server_cert_validation: ignore
-        ansible_port: 5985
+        ansible_winrm_scheme: "{{ 'http' if (winrm_port | default(5986) | int) == 5985 else 'https' }}"
+        ansible_port: "{{ winrm_port | default(5986) | int }}"
       loop: "{{ report_windows_hosts }}"
 
 - name: Collect OS details from the selected Windows servers (read-only)
